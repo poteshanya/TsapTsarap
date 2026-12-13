@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Цап-царап — студия креативного маникюра в Санкт-Петербурге</title>
+<meta name="description" content="Креативный маникюр и nail-дизайн на Большой Морской, 67. Цены, калькулятор стоимости, примеры стилей, условия и контакты.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Цап-царап — студия креативного маникюра">
+<meta property="og:description" content="Твои ногти — твои правила. Цены, примеры стилей и адрес студии.">
+<style>
+/* ===== ПЕРЕМЕННЫЕ ===== */
+:root{
+  --bg:#fff8f0; --card:#fff; --ink:#1d1a1f; --muted:#5b535f;
+  --pink:#c4105a; --pink-soft:#ffd9e8; --lime:#d6ff4b;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --display:"Arial Black","Segoe UI Black",system-ui,sans-serif;
+  --gap:16px; --section:56px; --radius:22px;
+  --line:2px solid var(--ink); --shadow:5px 5px 0 var(--ink);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:80px}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .btn,.shot img,.card{transition:transform .2s,box-shadow .2s}
+  .sticker{animation:wiggle 4s ease-in-out infinite}
+  @keyframes wiggle{50%{transform:rotate(8deg)}}
+}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:hidden;padding-bottom:76px}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0 0 var(--gap);overflow-wrap:break-word}
+h1{font-size:clamp(2rem,8.5vw,4.4rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.7rem,6vw,3rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 var(--gap)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+section{padding-block:var(--section)}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;z-index:50;background:#fff;padding:10px}
+
+/* ===== КНОПКИ И МЕТКИ ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:var(--line);border-radius:99px;background:var(--card);color:var(--ink);font:700 1rem var(--font);text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow)}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn-pink{background:var(--pink);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.tag{display:inline-block;background:var(--lime);border:var(--line);border-radius:99px;padding:3px 14px;font-weight:700;font-size:.85rem;rotate:-2deg;margin-bottom:var(--gap)}
+.demo{background:var(--pink-soft);border:2px dashed var(--pink);border-radius:12px;padding:10px 14px;font-size:.92rem}
+
+/* ===== ШАПКА ===== */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.logo{font:1.35rem var(--display);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--pink)}
+.logo svg{width:24px;height:24px;vertical-align:-3px;fill:var(--pink)}
+#menuBtn{display:none}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+nav a{display:block;padding:12px 4px;text-decoration:none;font-weight:600}
+nav a:hover{color:var(--pink);text-decoration:underline wavy}
+.js #menuBtn{display:inline-flex}
+.js nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:var(--line);padding:8px 16px 16px}
+.js nav.open{display:block}
+@media (max-width:899px){html:not(.js) header{position:static} html:not(.js) .bar{flex-wrap:wrap}}
+@media (min-width:900px){
+  .js #menuBtn{display:none}
+  .js nav{display:block;position:static;border:0;padding:0}
+  nav ul{flex-direction:row;gap:22px}
+  body{padding-bottom:0}
+}
+
+/* ===== ПЕРВЫЙ ЭКРАН ===== */
+.hero{display:grid;gap:32px;align-items:center;padding-block:32px 48px}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero-pic{position:relative;max-width:480px;width:100%;margin-inline:auto}
+.hero-pic img{width:100%;aspect-ratio:1;border:var(--line);border-radius:48% 52% 45% 55%/55% 45% 55% 45%;box-shadow:var(--shadow)}
+.sticker{position:absolute;right:0;bottom:0;background:var(--lime);border:var(--line);border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;font-weight:800;font-size:.85rem}
+@media (min-width:800px){.hero{grid-template-columns:1.15fr 1fr}}
+
+/* ===== ПРАЙС ===== */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin-bottom:28px}
+.card{background:var(--card);border:var(--line);border-radius:var(--radius);padding:20px;min-width:0}
+.card:nth-child(even){box-shadow:5px 5px 0 var(--pink-soft)}
+.prices{list-style:none;margin:0;padding:0}
+.prices li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed #bbb}
+.prices b{text-align:right;white-space:nowrap}
+.prices small,.card small{display:block;color:var(--muted)}
+
+/* ===== КАЛЬКУЛЯТОР ===== */
+.calc{display:grid;gap:20px}
+fieldset{border:var(--line);border-radius:var(--radius);background:var(--card);margin:0 0 16px;padding:12px 16px;min-width:0}
+legend{font-weight:800;padding:0 8px}
+.opt{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--pink);flex:none}
+.opt span:nth-of-type(1){flex:1}
+.opt input[type=number]{width:70px;height:44px;font:inherit;padding:4px 8px}
+fieldset:disabled{opacity:.55}
+.total{background:var(--ink);color:#fff;border-radius:var(--radius);padding:22px;align-self:start}
+.total output{display:block;font:2.4rem var(--display);color:var(--lime)}
+.total ul{padding-left:18px}
+@media (min-width:900px){.calc{grid-template-columns:1.4fr 1fr}.total{position:sticky;top:90px}}
+
+/* ===== ГАЛЕРЕЯ ===== */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:170px;grid-auto-flow:dense;gap:12px}
+.shot{position:relative;padding:0;border:var(--line);border-radius:var(--radius);overflow:hidden;cursor:zoom-in;background:var(--pink-soft)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot:hover img,.shot:focus-visible img{transform:scale(1.07)}
+.shot span{position:absolute;left:8px;bottom:8px;background:#fff;color:var(--ink);border-radius:99px;padding:2px 10px;font:700 .8rem var(--font)}
+.shot.big{grid-column:span 2;grid-row:span 2}
+@media (min-width:800px){.gallery{grid-template-columns:repeat(4,1fr);grid-auto-rows:230px}}
+dialog{border:var(--line);border-radius:var(--radius);padding:16px;width:min(620px,100% - 24px);max-height:94vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(20,10,20,.8)}
+dialog img{width:100%;max-height:60vh;object-fit:contain}
+
+/* ===== УСЛОВИЯ ===== */
+details{background:var(--card);border:var(--line);border-radius:14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:14px 16px;min-height:48px}
+details[open] summary{background:var(--lime);border-radius:12px 12px 0 0}
+details p{padding:14px 16px 0}
+
+/* ===== КОНТАКТЫ, ФИНАЛ, ПОДВАЛ ===== */
+.contacts{background:var(--pink-soft);border-block:var(--line)}
+address{font-style:normal}
+#address{font:clamp(1.4rem,5vw,2.2rem)/1.25 var(--display);user-select:all}
+.final{text-align:center}
+.final .btns{justify-content:center}
+footer{background:var(--ink);color:#fff;padding-block:40px}
+footer nav,.js footer nav{display:block;position:static;background:none;border:0;padding:0}
+footer nav ul{flex-direction:column;gap:0}
+footer :focus-visible{outline-color:var(--lime)}
+footer nav a:hover{color:var(--lime)}
+.dock{position:fixed;z-index:15;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px;background:var(--bg);border-top:var(--line)}
+@media (min-width:900px){.dock{display:none}}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<!-- ===== 1. ШАПКА ===== -->
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Цап-царап, наверх">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="6" ry="5"/><circle cx="4" cy="10" r="2.6"/><circle cx="9" cy="5" r="2.6"/><circle cx="15" cy="5" r="2.6"/><circle cx="20" cy="10" r="2.6"/></svg>
+      Цап-<span>царап</span>
+    </a>
+    <nav id="menu" aria-label="Основная навигация">
+      <ul>
+        <li><a href="#prices">Услуги и цены</a></li>
+        <li><a href="#works">Наши работы</a></li>
+        <li><a href="#rules">Условия</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+        <li><a href="#contacts">Найти студию →</a></li>
+      </ul>
+    </nav>
+    <button class="btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ===== 2. ПЕРВЫЙ ЭКРАН ===== -->
+<div class="wrap hero">
+  <div>
+    <span class="tag">✦ милый хаос на кончиках пальцев</span>
+    <h1>Твои ногти — <em>твои правила</em></h1>
+    <p>Креативный маникюр, необычные дизайны и детали, которые говорят за тебя.</p>
+    <div class="btns">
+      <a class="btn btn-pink" href="#prices">Смотреть прайс</a>
+      <a class="btn" href="#works">Наши работы</a>
+    </div>
+    <p style="margin-top:20px">📍 Санкт-Петербург, ул. Большая Морская, 67 · ежедневно 10:00–21:00</p>
+  </div>
+  <div class="hero-pic">
+    <!-- ЗАМЕНА ФОТО: впишите путь к своему фото в src и обновите alt -->
+    <img id="heroImg" src="" width="600" height="600" alt="Иллюстрация: яркий креативный маникюр">
+    <div class="sticker">цап!<br>пример стиля</div>
+  </div>
+</div>
+
+<!-- ===== 3. ПРАЙС И КАЛЬКУЛЯТОР ===== -->
+<section id="prices">
+  <div class="wrap">
+    <h2>Услуги и цены ✂</h2>
+    <p>Итоговая стоимость зависит от длины ногтей, выбранного покрытия и сложности дизайна. Дополнительные работы согласовываются до начала процедуры.</p>
+    <p><strong>Снятие и дизайн не входят в базовую цену. Укрепление входит только в услуги, где это прямо указано.</strong></p>
+    <p><a class="btn btn-pink" href="#calculator">Рассчитать стоимость</a></p>
+    <noscript><p class="demo">Для отображения цен и калькулятора включите JavaScript.</p></noscript>
+    <div class="grid" id="priceList"></div>
+
+    <h3>Длина ногтей</h3>
+    <p>Доплата за весь комплект, для услуг с пометкой «+ длина».</p>
+    <div class="grid" id="lengthList"></div>
+
+    <h3>Уровни сложности дизайна</h3>
+    <p>Доплата считается <strong>за один ноготь</strong>: цена уровня × количество ногтей с дизайном.</p>
+    <div class="grid" id="designList"></div>
+
+    <h3 id="calculator">Калькулятор стоимости</h3>
+    <form class="calc" id="calc">
+      <div>
+        <fieldset><legend>1. Базовая услуга</legend><div id="cBase"></div></fieldset>
+        <fieldset id="fLength"><legend>2. Длина</legend><div id="cLength"></div></fieldset>
+        <fieldset id="fDesign"><legend>3. Дизайн</legend><div id="cDesign"></div>
+          <label class="opt"><span>Ногтей с дизайном (1–10)</span><input type="number" id="nails" min="1" max="10" value="2" inputmode="numeric"></label>
+        </fieldset>
+        <fieldset><legend>4. Дополнительно</legend><div id="cExtra"></div></fieldset>
+      </div>
+      <div class="total">
+        <h3>Ориентировочно</h3>
+        <output id="sum" aria-live="polite">—</output>
+        <ul id="breakdown"></ul>
+        <button class="btn" type="reset">Сбросить</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ===== 4. ГАЛЕРЕЯ ===== -->
+<section id="works">
+  <div class="wrap">
+    <h2>Наши работы: настроения ★</h2>
+    <p class="demo">Это иллюстрации-примеры стилистики, а не фотографии выполненных работ.</p>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <h3 id="modalTitle"></h3>
+  <img id="modalImg" src="" alt="" width="600" height="600">
+  <p>Пример стилистики. Листать можно стрелками ← →, закрыть — Esc.</p>
+  <div class="btns">
+    <button class="btn" type="button" id="prev">← Назад</button>
+    <button class="btn" type="button" id="next">Дальше →</button>
+    <button class="btn btn-pink" type="button" id="close">Закрыть</button>
+  </div>
+</dialog>
+
+<!-- ===== 5. УСЛОВИЯ (замените примеры на правила студии) ===== -->
+<section id="rules">
+  <div class="wrap">
+    <h2>Условия без сюрпризов</h2>
+    <details><summary>Как подготовиться к визиту</summary><p>Пример: не обрезайте кутикулу накануне, возьмите референсы и сообщите об аллергиях или повреждениях ногтей.</p></details>
+    <details><summary>Как формируется стоимость</summary><p>Пример: базовая услуга + доплата за длину + дизайн за каждый ноготь + выбранные дополнительные работы.</p></details>
+    <details><summary>Как определяется длина ногтей</summary><p>Пример: мастер измеряет свободный край от кончика пальца. Категории и миллиметры указаны в разделе цен.</p></details>
+    <details><summary>Что входит в базовую услугу</summary><p>Пример: состав указан под названием каждой услуги в прайсе. Дизайн и снятие оплачиваются отдельно.</p></details>
+    <details><summary>Как рассчитывается сложный дизайн</summary><p>Пример: мастер определяет уровень по референсу и называет цену за ноготь до начала работы. Для уровня 4 указана минимальная цена.</p></details>
+    <details><summary>Снятие старого покрытия</summary><p>Пример: снятие всегда оплачивается отдельно. Сообщите заранее, какое покрытие или наращивание у вас сейчас.</p></details>
+    <details><summary>Перенос и отмена записи</summary><p>Пример: пожалуйста, предупредите не менее чем за [24] часа.</p></details>
+    <details><summary>Опоздания и изменение дизайна</summary><p>Пример: при опоздании более чем на [15] минут объём услуги может измениться. Новый дизайн зависит от оставшегося времени и пересчитывается.</p></details>
+    <details><summary>Дополнительные работы и согласование</summary><p>Пример: мастер называет стоимость и получает ваше согласие до выполнения любых дополнительных работ.</p></details>
+  </div>
+</section>
+
+<!-- ===== 6. ПРЕИМУЩЕСТВА ===== -->
+<section aria-labelledby="whyTitle">
+  <div class="wrap">
+    <h2 id="whyTitle">Почему «Цап-царап»</h2>
+    <div class="grid">
+      <div class="card"><h3>🎨 Дизайн под тебя</h3><p>Обсуждаем идею, настроение и референсы.</p></div>
+      <div class="card"><h3>🔍 Внимание к мелочам</h3><p>Линии, блёстки и крошечные детали имеют значение.</p></div>
+      <div class="card"><h3>⚡ Можно необычно</h3><p>От тихого минимализма до объёма и хрома.</p></div>
+      <div class="card"><h3>🤝 Сначала договорились</h3><p>Стоимость согласуется до процедуры.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. КОНТАКТЫ (меняйте здесь, на первом экране и в подвале) ===== -->
+<section id="contacts" class="contacts">
+  <div class="wrap">
+    <h2>Как нас найти 🐾</h2>
+    <address>
+      <p id="address">Санкт-Петербург, ул. Большая Морская, 67</p>
+      <div class="btns">
+        <button class="btn btn-pink" type="button" id="copy">Скопировать адрес</button>
+        <a class="btn map" href="https://yandex.ru/maps/" target="_blank" rel="noopener">Открыть на карте ↗</a>
+      </div>
+      <p id="copyStatus" role="status"></p>
+      <p><strong>Телефон:</strong> <a href="tel:+78005553535">8 800 555-35-35</a></p>
+      <p><strong>Telegram:</strong> @tsaptsarap_spb</p>
+      <p><strong>ВКонтакте:</strong> @tsaptsarap_spb</p>
+      <p><strong>График:</strong> ежедневно, 10:00–21:00</p>
+    </address>
+  </div>
+</section>
+
+<!-- ===== 8. ФИНАЛЬНЫЙ ПРИЗЫВ ===== -->
+<section class="final">
+  <div class="wrap">
+    <h2>Ну что, нацарапаем красоту?</h2>
+    <div class="btns">
+      <a class="btn btn-pink" href="#prices">Посмотреть цены</a>
+      <a class="btn map" href="https://yandex.ru/maps/" target="_blank" rel="noopener">Построить маршрут ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== 9. ПОДВАЛ ===== -->
+<footer>
+  <div class="wrap grid">
+    <div><p class="logo">Цап-царап</p><p>Студия маникюра и креативного nail-дизайна.</p></div>
+    <nav aria-label="Навигация в подвале">
+      <ul>
+        <li><a href="#prices">Услуги и цены</a></li>
+        <li><a href="#works">Наши работы</a></li>
+        <li><a href="#rules">Условия</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p>Санкт-Петербург, ул. Большая Морская, 67<br>
+      <a href="tel:+78005553535">8 800 555-35-35</a><br>
+      Ежедневно 10:00–21:00<br>
+      Telegram: @tsaptsarap_spb<br>
+      ВКонтакте: @tsaptsarap_spb</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <p>© <span id="year">2026</span> «Цап-царап»</p>
+    <!-- Если сайт начнёт собирать данные, замените текст на ссылку на политику -->
+    <p>[Место для политики обработки персональных данных, если она применима]</p>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn btn-pink" href="#prices">Прайс</a>
+  <a class="btn" href="#contacts">Адрес</a>
+</div>
+
+<script>
+/* =========================================================
+   ЦЕНЫ И КАТЕГОРИИ — всё редактируется здесь.
+   ВНИМАНИЕ: значения демонстрационные!
+   ========================================================= */
+const DATA = {
+  base: [ // length: доплата за длину; design: можно добавить дизайн
+    {id:'plain',  name:'Маникюр без покрытия', note:'Обработка ногтей и кутикулы', price:1200, length:false, design:false},
+    {id:'color',  name:'Маникюр с однотонным покрытием', note:'Маникюр и один цвет, без укрепления', price:2200, length:true, design:true},
+    {id:'strong', name:'Маникюр с укреплением', note:'Маникюр, укрепление и один цвет', price:2700, length:true, design:true},
+    {id:'extend', name:'Наращивание', note:'Наращивание и один цвет', price:3800, length:true, design:true},
+    {id:'fix',    name:'Коррекция наращивания', note:'Коррекция и один цвет', price:3200, length:true, design:true}
+  ],
+  length: [
+    {id:'s',  name:'Короткие',      note:'свободный край до 2 мм', price:0},
+    {id:'m',  name:'Средние',       note:'2–5 мм', price:300},
+    {id:'l',  name:'Длинные',       note:'5–10 мм', price:600},
+    {id:'xl', name:'Очень длинные', note:'более 10 мм', price:900}
+  ],
+  design: [ // price — за ОДИН ноготь; from: true — цена «от»
+    {id:'0', name:'Уровень 0 — без дизайна', note:'Однотонное покрытие', price:0},
+    {id:'1', name:'Уровень 1 — простой', note:'Точки, линии, минималистичные элементы', price:100},
+    {id:'2', name:'Уровень 2 — средний', note:'Абстракция, градиент, хром, простые рисунки', price:200},
+    {id:'3', name:'Уровень 3 — сложный', note:'Детальные иллюстрации, несколько техник', price:350},
+    {id:'4', name:'Уровень 4 — авторский или объёмный', note:'Лепка, объём, декор, индивидуальный эскиз', price:500, from:true}
+  ],
+  extra: [ // чтобы добавить услугу, скопируйте строку и задайте новый id
+    {id:'remove',    group:'Маникюр', name:'Снятие старого покрытия', price:400, unit:'комплект', max:1},
+    {id:'french',    group:'Дизайн ногтей', name:'Френч', price:600, unit:'комплект', max:1, needsDesign:true},
+    {id:'removeExt', group:'Дополнительные услуги', name:'Дополнительно: снятие наращивания (вместо обычного снятия)', price:700, unit:'комплект', max:1},
+    {id:'repair',    group:'Дополнительные услуги', name:'Ремонт одного ногтя', price:200, unit:'ноготь', max:10}
+  ]
+};
+
+const $ = s => document.querySelector(s);
+const rub = n => n.toLocaleString('ru-RU') + ' ₽';
+
+/* ===== Прайс из DATA ===== */
+const row = (name, note, price) =>
+  `<li><span>${name}<small>${note}</small></span><b>${price}</b></li>`;
+const card = (title, rows) =>
+  `<div class="card"><h3>${title}</h3><ul class="prices">${rows}</ul></div>`;
+const extrasOf = g => DATA.extra.filter(e => e.group === g)
+  .map(e => row(e.name, 'за ' + e.unit, rub(e.price))).join('');
+const designPrice = d => (d.from ? 'от ' : '') + rub(d.price);
+
+$('#priceList').innerHTML =
+  card('Маникюр', DATA.base.slice(0,3).map(b => row(b.name, b.note + (b.length ? ' · + длина' : ''), rub(b.price))).join('') + extrasOf('Маникюр')) +
+  card('Дизайн ногтей', extrasOf('Дизайн ногтей') + DATA.design.slice(1).map(d => row(d.name, d.note + ' · за ноготь', designPrice(d))).join('')) +
+  card('Дополнительные услуги', DATA.base.slice(3).map(b => row(b.name, b.note + ' · + длина', rub(b.price))).join('') + extrasOf('Дополнительные услуги'));
+
+$('#lengthList').innerHTML = DATA.length.map(l =>
+  `<div class="card"><h3>${l.name}</h3><small>${l.note}</small><b>+ ${rub(l.price)}</b></div>`).join('');
+$('#designList').innerHTML = DATA.design.map(d =>
+  `<div class="card"><h3>${d.name}</h3><small>${d.note}</small><b>${d.price ? designPrice(d) + ' за ноготь' : 'без доплаты'}</b></div>`).join('');
+
+/* ===== Калькулятор ===== */
+const radios = (key, list, label) => list.map((x, i) =>
+  `<label class="opt"><input type="radio" name="${key}" value="${x.id}" ${i === (key === 'base' ? 1 : 0) ? 'checked' : ''}><span>${x.name}</span><span>${label(x)}</span></label>`).join('');
+$('#cBase').innerHTML = radios('base', DATA.base, x => rub(x.price));
+$('#cLength').innerHTML = radios('length', DATA.length, x => '+' + rub(x.price));
+$('#cDesign').innerHTML = radios('design', DATA.design, x => x.price ? designPrice(x) : '0 ₽');
+$('#cExtra').innerHTML = DATA.extra.map(e =>
+  `<label class="opt">${e.max > 1
+    ? `<span>${e.name}, шт. (${rub(e.price)} за ${e.unit})</span><input type="number" id="x-${e.id}" min="0" max="${e.max}" value="0" inputmode="numeric">`
+    : `<input type="checkbox" id="x-${e.id}"><span>${e.name}</span><span>${rub(e.price)}</span>`}</label>`).join('');
+
+function calculate() {
+  const pick = key => DATA[key].find(x => x.id === $(`input[name="${key}"]:checked`).value);
+  const base = pick('base'), len = pick('length'), des = pick('design');
+  const lines = [[base.name, base.price]];
+  let from = false;
+
+  $('#fLength').disabled = !base.length;
+  $('#fDesign').disabled = !base.design;
+  if (base.length) lines.push(['Длина: ' + len.name, len.price]);
+  $('#nails').disabled = des.price === 0;
+
+  if (base.design && des.price) {
+    const n = Math.min(10, Math.max(1, Math.round(Number($('#nails').value)) || 1));
+    lines.push([`${des.name}: ${n} × ${rub(des.price)}`, n * des.price]);
+    from = Boolean(des.from);
+  }
+
+  DATA.extra.forEach(e => {
+    const el = $('#x-' + e.id);
+    if (e.needsDesign) {
+      el.disabled = !base.design;
+      if (el.disabled) el.checked = false;
+    }
+    const q = e.max > 1
+      ? Math.min(e.max, Math.max(0, Math.round(Number(el.value)) || 0))
+      : Number(el.checked);
+    if (q) lines.push([e.name + (q > 1 ? ' × ' + q : ''), q * e.price]);
+  });
+
+  $('#sum').textContent = (from ? 'от ' : '≈ ') + rub(lines.reduce((s, l) => s + l[1], 0));
+  $('#breakdown').innerHTML = lines.map(l => `<li>${l[0]} — ${rub(l[1])}</li>`).join('');
+}
+
+// Два вида снятия взаимоисключающие
+$('#calc').addEventListener('change', e => {
+  const pair = {'x-remove':'#x-removeExt', 'x-removeExt':'#x-remove'}[e.target.id];
+  if (pair && e.target.checked) $(pair).checked = false;
+  if (e.target.type === 'number' && e.target.value !== '') {
+    e.target.value = Math.min(+e.target.max, Math.max(+e.target.min, Math.round(+e.target.value)));
+  }
+  calculate();
+});
+$('#calc').addEventListener('input', calculate);
+$('#calc').addEventListener('submit', e => e.preventDefault());
+$('#calc').addEventListener('reset', () => setTimeout(calculate));
+calculate();
+
+/* ===== Иллюстрации (демо вместо фото) ===== */
+const nail = 'M0-130C42-130 55-75 52 0C50 80 38 120 0 120S-50 80-52 0C-55-75-42-130 0-130Z';
+const star = (x, y, c) => `<path transform="translate(${x} ${y})" fill="${c}" d="M0-26L7-7L26 0L7 7L0 26L-7 7L-26 0L-7-7Z"/>`;
+
+function art(bg, colors, decor) {
+  const nails = [0,1,2,3,4].map(i => {
+    const x = 90 + i * 105, y = [350,285,255,285,365][i];
+    return `<g transform="translate(${x} ${y}) rotate(${(i - 2) * 8}) scale(.9)">
+      <path d="${nail}" fill="${colors[i % colors.length]}" stroke="#1d1a1f" stroke-width="4"/>${decor(i)}
+      <path d="M-30-55Q-35 0-27 55" stroke="#fff" stroke-width="8" fill="none" opacity=".65" stroke-linecap="round"/></g>`;
+  }).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+    <defs><linearGradient id="c" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#8993a8"/><stop offset=".55" stop-color="#e9d8ff"/><stop offset=".8" stop-color="#59657c"/><stop offset="1" stop-color="#cff"/></linearGradient></defs>
+    <rect width="600" height="600" fill="${bg}"/>${star(110,120,'#fff')}${star(500,490,'#fff')}${nails}</svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+/* ЗАМЕНА ФОТО: вместо art(...) укажите путь, например src:'photos/1.jpg' */
+const WORKS = [
+  {title:'Авторский микс', big:true, src:art('#ffb8d2', ['#c4105a','#d6ff4b','#1d1a1f','#ff7ab0','#fff'], i => i % 2 ? star(0,20,'#c4105a') : '<path d="M-45 30Q0-40 45 20" stroke="#fff" stroke-width="12" fill="none"/>')},
+  {title:'Необычный френч', src:art('#e9dcff', ['#ffe3d8'], i => `<path d="M-44-82Q0-45 44-82Q30-130 0-130T-44-82Z" fill="${['#c4105a','#1d1a1f','#7ab800'][i%3]}"/>`)},
+  {title:'Яркий маникюр', src:art('#d6ff4b', ['#ff2d78','#ff7a00','#7b2cff','#00a6c8','#e0002a'], () => '')},
+  {title:'Минимализм', src:art('#eee4da', ['#f6d5c8'], i => `<circle cy="${60 - i * 18}" r="9" fill="#1d1a1f"/>`)},
+  {title:'Абстракция', src:art('#a9ddf0', ['#fff4e6'], i => `<path d="M-48 ${-20+i*8}C-10-80 10 80 49 ${i*5}" stroke="${i%2?'#c4105a':'#3d4bd1'}" stroke-width="22" fill="none"/><circle cx="8" cy="65" r="17" fill="#ffb000"/>`)},
+  {title:'Хром и металл', big:true, src:art('#292530', ['url(#c)'], () => '')},
+  {title:'Объёмные элементы', src:art('#ffd1dc', ['#fff0f5'], () => '<g fill="#ff8fb8" stroke="#a0104a" stroke-width="3"><circle cy="-5" r="22"/><circle cx="-18" cy="22" r="13"/><circle cx="19" cy="24" r="13"/></g><circle cy="65" r="11" fill="url(#c)"/>')},
+  {title:'Забавные иллюстрации', src:art('#fff09c', ['#ffc9dd','#fff'], () => '<g fill="#1d1a1f"><ellipse cy="28" rx="20" ry="16"/><circle cx="-26" cy="3" r="8"/><circle cx="-10" cy="-14" r="8"/><circle cx="10" cy="-14" r="8"/><circle cx="26" cy="3" r="8"/></g>')},
+  {title:'Царапки', src:art('#c4105a', ['#1d1a1f'], () => '<path d="M-28 50L2-65M-6 60L24-55M16 65L40-30" stroke="#d6ff4b" stroke-width="8" stroke-linecap="round"/>')},
+  {title:'Звёздный дизайн', src:art('#4630a8', ['#17133b'], i => star(0, -35 + i * 12, '#d6ff4b') + star(15, 60, '#fff'))}
+];
+
+$('#heroImg').src = WORKS[0].src;
+$('#gallery').innerHTML = WORKS.map((w, i) =>
+  `<button type="button" class="shot${w.big ? ' big' : ''}" data-i="${i}" aria-label="Увеличить: ${w.title}">
+    <img src="${w.src}" alt="Пример стиля: ${w.title}" width="600" height="600" loading="lazy"><span>${w.title}</span></button>`).join('');
+
+/* Если фото не загрузилось, показываем понятную подпись */
+document.querySelectorAll('.shot img').forEach(img =>
+  img.addEventListener('error', () => img.alt = 'Фото не загрузилось'));
+
+/* ===== Модальное окно ===== */
+let current = 0, opener;
+const modal = $('#modal');
+function show(i) {
+  current = (i + WORKS.length) % WORKS.length;
+  $('#modalTitle').textContent = WORKS[current].title;
+  $('#modalImg').src = WORKS[current].src;
+  $('#modalImg').alt = 'Пример стиля: ' + WORKS[current].title;
+}
+$('#gallery').addEventListener('click', e => {
+  const btn = e.target.closest('.shot');
+  if (!btn) return;
+  opener = btn;
+  show(Number(btn.dataset.i));
+  modal.showModal();
+});
+$('#prev').onclick = () => show(current - 1);
+$('#next').onclick = () => show(current + 1);
+$('#close').onclick = () => modal.close();
+modal.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') show(current - 1);
+  if (e.key === 'ArrowRight') show(current + 1);
+});
+modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+modal.addEventListener('close', () => opener && opener.focus());
+
+/* ===== Мобильное меню ===== */
+const menu = $('#menu'), menuBtn = $('#menuBtn');
+function setMenu(open) {
+  menu.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.textContent = open ? 'Закрыть' : 'Меню';
+}
+menuBtn.onclick = () => setMenu(!menu.classList.contains('open'));
+menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+});
+
+/* ===== Карта и копирование адреса ===== */
+const address = $('#address').textContent.trim();
+document.querySelectorAll('.map').forEach(a =>
+  a.href = 'https://yandex.ru/maps/?text=' + encodeURIComponent(address));
+
+function oldCopy(text) {
+  const t = document.createElement('textarea');
+  t.value = text;
+  t.style.cssText = 'position:fixed;opacity:0';
+  document.body.append(t);
+  t.select();
+  const ok = document.execCommand('copy');
+  t.remove();
+  return ok;
+}
+$('#copy').onclick = async () => {
+  let ok = false;
+  try { await navigator.clipboard.writeText(address); ok = true; }
+  catch { ok = oldCopy(address); }
+  $('#copy').focus();
+  $('#copyStatus').textContent = ok
+    ? '✓ Адрес скопирован'
+    : 'Не удалось скопировать. Выделите адрес выше и скопируйте вручную.';
+};
+
+$('#year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
