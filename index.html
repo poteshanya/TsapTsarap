@@ -9,6 +9,7 @@
   <meta property="og:title" content="Цап-царап — маникюр с характером">
   <meta property="og:description" content="Царапай собственный маникюр. Создавай свой.">
   <title>Цап-царап — маникюр с характером</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <!--
     САЙТ СТУДИИ «ЦАП-ЦАРАП»
@@ -25,7 +26,7 @@
       --paper: #f8f5ef;
       --white: #fffefa;
       --ink: #211d1c;
-      --muted: #77706a;
+      --muted: #645e58;
       --red: #e63998;
       --red-dark: #b81e87;
       --pink: #ffb9d1;
@@ -125,6 +126,7 @@
       align-items: center;
       justify-content: center;
       padding: 8px 13px;
+      margin-bottom: 18px;
       background: var(--lime);
       border: 1px solid var(--ink);
       border-radius: 6px 14px 7px 12px;
@@ -815,6 +817,11 @@
       .map-overlay { padding: 16px; }
       .lightbox-prev { left: 5px; }
       .lightbox-next { right: 5px; }
+      /* Улучшения для небольших экранов: крупнее кнопки и читаемее подписи */
+      .btn-small { min-height: 44px; padding: 12px 16px; }
+      .calculator { padding: 20px; }
+      .gallery-item span { font-size: 12px; }
+      .hero-sticker { max-width: 132px; padding: 13px; font-size: 11px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -856,7 +863,6 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <span class="sticker">МАНИКЮР С ХАРАКТЕРОМ</span>
-          <p class="eyebrow">Студия креативного маникюра</p>
           <h1>Царапай<br>скучный <span class="outline">маникюр.</span></h1>
           <p class="hero-text">
             Твои ногти — твой способ заявить о себе.
@@ -1016,45 +1022,45 @@
         </p>
 
         <div class="gallery-grid">
-          <button class="gallery-item" type="button" data-caption="Яркий акцент">
+          <button class="gallery-item" type="button" data-caption="Разноцветный маникюр">
             <img src="images/яркий%20акцент.jpg"
-              alt="Яркий маникюр с дизайном" loading="lazy">
-            <span>Яркий акцент</span>
+              alt="Разноцветный маникюр: на каждом ногте свой пастельный оттенок" loading="lazy">
+            <span>Разноцветный маникюр</span>
           </button>
           <button class="gallery-item" type="button" data-caption="Нежная эстетика">
             <img src="images/нежная%20эстетика.jpg"
-              alt="Нежный маникюр" loading="lazy">
+              alt="Нежный нюдовый маникюр с перламутровым переливом" loading="lazy">
             <span>Нежная эстетика</span>
           </button>
-          <button class="gallery-item" type="button" data-caption="Цветовое настроение">
+          <button class="gallery-item" type="button" data-caption="Цветочный принт">
             <img src="images/цветовое%20настроение.jpg"
-              alt="Маникюр с цветным покрытием" loading="lazy">
-            <span>Цветовое настроение</span>
+              alt="Нюдовый маникюр с яркими цветочными узорами" loading="lazy">
+            <span>Цветочный принт</span>
           </button>
-          <button class="gallery-item" type="button" data-caption="Маникюр с характером">
+          <button class="gallery-item" type="button" data-caption="С характером">
             <img src="images/с%20характером.jpg"
-              alt="Креативный дизайн ногтей" loading="lazy">
+              alt="Дерзкий чёрный маникюр с леопардовым принтом" loading="lazy">
             <span>С характером</span>
           </button>
           <button class="gallery-item" type="button" data-caption="Минимализм">
             <img src="images/минимализм.jpg"
-              alt="Минималистичный маникюр" loading="lazy">
+              alt="Минималистичный френч на коротких ногтях" loading="lazy">
             <span>Минимализм</span>
           </button>
           <button class="gallery-item" type="button" data-caption="Необычные детали">
             <img src="images/необычные%20детали.jpg"
-              alt="Маникюр с необычными деталями" loading="lazy">
+              alt="Длинный маникюр с объёмным морским декором" loading="lazy">
             <span>Необычные детали</span>
           </button>
-          <button class="gallery-item" type="button" data-caption="Твой стиль">
+          <button class="gallery-item" type="button" data-caption="Яркие рыбки">
             <img src="images/твой%20стиль.jpg"
-              alt="Стильный маникюр" loading="lazy">
-            <span>Твой стиль</span>
+              alt="Яркий маникюр с дизайном в виде рыбок" loading="lazy">
+            <span>Яркие рыбки</span>
           </button>
-          <button class="gallery-item" type="button" data-caption="Идея для вдохновения">
+          <button class="gallery-item" type="button" data-caption="Банты и ленты">
             <img src="images/вдохновение.jpg"
-              alt="Идея маникюра" loading="lazy">
-            <span>Вдохновение</span>
+              alt="Длинные белые ногти с розовыми бантами" loading="lazy">
+            <span>Банты и ленты</span>
           </button>
         </div>
       </div>
