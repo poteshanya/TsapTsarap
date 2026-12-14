@@ -634,25 +634,56 @@
       margin-top: 18px;
     }
 
-    .map-placeholder {
-      min-height: 280px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 25px;
+    /* Интерактивная карта */
+    .map-embed {
+      position: relative;
+      min-height: 300px;
+      overflow: hidden;
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      background:
-        linear-gradient(rgba(33,29,28,.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(33,29,28,.08) 1px, transparent 1px),
-        #e9e4d9;
-      background-size: 35px 35px;
-      text-align: center;
+      background: #e9e4d9;
     }
 
-    .map-pin { color: var(--red); font-size: 42px; }
-    .map-placeholder p { max-width: 260px; color: var(--muted); font-size: 12px; }
+    .map-embed iframe {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Светлая полупрозрачная карточка поверх карты (glassmorphism) */
+    .map-overlay {
+      position: absolute;
+      z-index: 2;
+      right: 16px;
+      bottom: 16px;
+      left: 16px;
+      max-width: 340px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, .55);
+      border-radius: var(--radius-small);
+      background: rgba(255, 254, 250, .86);
+      box-shadow: 0 12px 32px rgba(45, 30, 25, .2);
+      backdrop-filter: blur(9px);
+      -webkit-backdrop-filter: blur(9px);
+    }
+
+    .map-overlay h3 { margin-bottom: 6px; }
+
+    .map-overlay .map-address {
+      margin: 0 0 4px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .map-overlay .map-hint {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 12px;
+    }
 
     /* Подвал */
     .site-footer {
@@ -780,6 +811,8 @@
       .nav .nav-cta { margin-top: 12px; }
       .section { padding: 55px 0; }
       .section-heading { align-items: flex-start; flex-direction: column; }
+      .map-embed { min-height: 340px; }
+      .map-overlay { padding: 16px; }
       .lightbox-prev { left: 5px; }
       .lightbox-next { right: 5px; }
     }
@@ -1127,18 +1160,26 @@
             <div class="contact-actions">
               <button class="btn btn-small" id="copyAddress" type="button">Скопировать адрес</button>
               <a class="btn btn-small btn-light" id="mapLink"
-                href="https://www.google.com/maps/search/?api=1&query=Санкт-Петербург%2C%20ул.%20Большая%20Морская%2C%2067"
+                href="https://yandex.ru/maps/?rtext=~59.933600%2C30.305400&rtt=auto"
                 target="_blank" rel="noopener noreferrer">Построить маршрут ↗</a>
             </div>
           </div>
 
-          <div class="map-placeholder">
-            <span class="map-pin">⌖</span>
-            <h3>Мы на Большой Морской</h3>
-            <p>Санкт-Петербург, ул. Большая Морская, 67. Нажми на кнопку, чтобы открыть адрес на карте.</p>
-            <a class="btn btn-red" id="mapLinkSecondary"
-              href="https://www.google.com/maps/search/?api=1&query=Санкт-Петербург%2C%20ул.%20Большая%20Морская%2C%2067"
-              target="_blank" rel="noopener noreferrer">Открыть карту ↗</a>
+          <div class="map-embed">
+            <iframe
+              title="Карта: студия «Цап-царап», Санкт-Петербург, ул. Большая Морская, 67"
+              src="https://yandex.ru/map-widget/v1/?ll=30.305400%2C59.933600&mode=search&text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F%20%D0%9C%D0%BE%D1%80%D1%81%D0%BA%D0%B0%D1%8F%2C%2067&z=17"
+              loading="lazy" allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+            <div class="map-overlay">
+              <h3>Мы на Большой Морской</h3>
+              <p class="map-address">Санкт-Петербург, ул. Большая Морская, 67</p>
+              <p class="map-hint">Нажми на кнопку, чтобы открыть адрес на карте</p>
+              <a class="btn btn-red" id="mapLinkSecondary"
+                href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F%20%D0%9C%D0%BE%D1%80%D1%81%D0%BA%D0%B0%D1%8F%2C%2067"
+                target="_blank" rel="noopener noreferrer">Открыть карту ↗</a>
+            </div>
           </div>
         </div>
       </div>
@@ -1354,18 +1395,23 @@
       }
     });
 
-    // Ссылка на карты обновляется после замены адреса в HTML.
+    // Ссылки на карты обновляются после замены адреса в HTML.
     const mapLink = document.getElementById("mapLink");
     const mapLinkSecondary = document.getElementById("mapLinkSecondary");
     const addressText = studioAddress.textContent.trim();
 
-    if (addressText && !addressText.includes("Укажите")) {
-      const mapUrl =
-        "https://www.google.com/maps/search/?api=1&query=" +
-        encodeURIComponent(addressText);
+    // Координаты студии: Санкт-Петербург, ул. Большая Морская, 67.
+    const STUDIO_COORDS = "59.933600,30.305400";
 
-      mapLink.href = mapUrl;
-      mapLinkSecondary.href = mapUrl;
+    if (addressText && !addressText.includes("Укажите")) {
+      const searchUrl =
+        "https://yandex.ru/maps/?text=" + encodeURIComponent(addressText);
+      const routeUrl =
+        "https://yandex.ru/maps/?rtext=~" +
+        encodeURIComponent(STUDIO_COORDS) + "&rtt=auto";
+
+      mapLink.href = routeUrl;
+      mapLinkSecondary.href = searchUrl;
       mapLink.innerHTML = "Построить маршрут ↗";
     }
 
